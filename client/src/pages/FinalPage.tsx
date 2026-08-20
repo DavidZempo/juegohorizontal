@@ -39,7 +39,12 @@ export function FinalPage() {
 
   return (
     <div className="relative flex-1 flex flex-col">
-      <VideoPlaceholder src="/assets/video/final.mp4" className="absolute inset-0 w-full h-full" muted={false} />
+      <VideoPlaceholder
+        src="/assets/video/final.mp4"
+        className="absolute inset-0 w-full h-full"
+        muted={false}
+        fit="cover"
+      />
       <div className="absolute inset-0 bg-navy-950/70" />
 
       <div className="relative flex-1 flex flex-col items-center justify-center gap-4 lg:gap-6 px-6 lg:px-16 text-center">

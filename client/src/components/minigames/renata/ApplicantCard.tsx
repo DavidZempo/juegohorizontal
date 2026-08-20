@@ -8,7 +8,7 @@ interface ApplicantCardProps {
 /** Tarjeta de perfil de postulante (sin fotografía) — reemplaza al placeholder de imagen. */
 export function ApplicantCard({ applicant }: ApplicantCardProps) {
   return (
-    <div className="flex flex-col items-center text-center bg-white text-navy-950 rounded-2xl border border-black/10 shadow-xl px-3 pt-4 pb-3 lg:px-5 lg:pt-6 lg:pb-4 w-40 lg:w-64">
+    <div className="flex flex-col items-center text-center bg-white text-navy-950 rounded-2xl border border-black/10 shadow-xl px-3 pt-4 pb-3 lg:px-5 lg:pt-6 lg:pb-4 w-[clamp(10rem,26vh,18rem)]">
       <Silhouette sexo={applicant.sexo} className="w-14 h-14 lg:w-20 lg:h-20" />
       <p className="mt-2 lg:mt-3 text-xs lg:text-base font-bold leading-tight">{applicant.nombre}</p>
       <p className="text-[10px] lg:text-sm text-navy-700/70 mb-2 lg:mb-3">

@@ -13,7 +13,7 @@ function formatMoney(amount: number | null): string {
 export function TicketCard({ ticket }: TicketCardProps) {
   return (
     <div
-      className="w-44 lg:w-72 bg-[#fdfaf3] text-[#2a2a26] border border-[#d8d5c8] rounded px-3.5 pt-4 pb-3.5 lg:px-6 lg:pt-7 lg:pb-6 text-center shadow-lg font-mono"
+      className="w-[clamp(11rem,28vh,19rem)] bg-[#fdfaf3] text-[#2a2a26] border border-[#d8d5c8] rounded px-3.5 pt-4 pb-3.5 lg:px-6 lg:pt-7 lg:pb-6 text-center shadow-lg font-mono"
       style={{
         WebkitMaskImage:
           'radial-gradient(circle at 6px 4px, transparent 4px, black 4.5px), radial-gradient(circle at 6px calc(100% - 4px), transparent 4px, black 4.5px)',

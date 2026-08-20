@@ -38,7 +38,11 @@ export function HomePage() {
 
   return (
     <div className="relative flex-1 flex flex-col">
-      <VideoPlaceholder src="/assets/video/portada.mp4" className="absolute inset-0 w-full h-full opacity-30" />
+      <VideoPlaceholder
+        src="/assets/video/portada.mp4"
+        className="absolute inset-0 w-full h-full opacity-30"
+        fit="cover"
+      />
       <div className="absolute inset-0 bg-navy-950/60" />
 
       <div className="relative flex-1 flex flex-col items-center justify-center gap-6 lg:gap-10 px-6 text-center">

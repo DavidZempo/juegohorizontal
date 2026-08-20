@@ -9,6 +9,13 @@ interface VideoPlaceholderProps {
    * ir muted). Resultados y Final se alcanzan después de jugar, así que pueden sonar.
    */
   muted?: boolean;
+  /**
+   * 'height' (default) escala el video según el alto disponible sin recortarlo (usar cuando el
+   * video es vertical y no debe deformarse/expandirse, p. ej. Resultados).
+   * 'cover' expande el video para llenar todo el contenedor, recortando lo que sobre y anclado
+   * arriba (usar en fondos de pantalla completa, p. ej. Portada y Final).
+   */
+  fit?: 'height' | 'cover';
 }
 
 /**
@@ -16,7 +23,7 @@ interface VideoPlaceholderProps {
  * o falla la carga, cae a un bloque de color sólido con etiqueta.
  * [VIDEO A REEMPLAZAR] — sustituir el archivo referenciado por el definitivo.
  */
-export function VideoPlaceholder({ src, className = '', muted = true }: VideoPlaceholderProps) {
+export function VideoPlaceholder({ src, className = '', muted = true, fit = 'height' }: VideoPlaceholderProps) {
   const [hasError, setHasError] = useState(false);
 
   if (hasError) {
@@ -29,15 +36,31 @@ export function VideoPlaceholder({ src, className = '', muted = true }: VideoPla
     );
   }
 
+  if (fit === 'cover') {
+    return (
+      <video
+        className={`object-cover object-top ${className}`}
+        src={src}
+        autoPlay
+        loop
+        muted={muted}
+        playsInline
+        onError={() => setHasError(true)}
+      />
+    );
+  }
+
   return (
-    <video
-      className={`object-cover ${className}`}
-      src={src}
-      autoPlay
-      loop
-      muted={muted}
-      playsInline
-      onError={() => setHasError(true)}
-    />
+    <div className={`overflow-hidden flex items-center justify-center ${className}`}>
+      <video
+        className="h-full w-auto max-w-none"
+        src={src}
+        autoPlay
+        loop
+        muted={muted}
+        playsInline
+        onError={() => setHasError(true)}
+      />
+    </div>
   );
 }

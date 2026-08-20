@@ -6,9 +6,9 @@ import applicants from '@/data/renata/applicants.json';
 import { useGameEngine } from '@/hooks/useGameEngine';
 import { GAME_DURATION_SECONDS } from '@/lib/constants';
 import { pickRandomIndex } from '@/lib/random';
-import { ApplicantItem } from '@/types/game.types';
-import { DraggableApplicant } from './DraggableApplicant';
-import { DropZone } from './DropZone';
+import { ApplicantDepartment, ApplicantItem } from '@/types/game.types';
+import { ApplicantCard } from './ApplicantCard';
+import { DepartmentButton } from './DepartmentButton';
 
 const APPLICANTS = applicants as ApplicantItem[];
 
@@ -28,15 +28,17 @@ export function RenataGame({ onFinish }: RenataGameProps) {
     engine.start();
   }
 
-  function handleDrop(isCorrect: boolean) {
-    engine.registerAnswer(isCorrect);
+  function handleSelect(department: ApplicantDepartment) {
+    engine.registerAnswer(department === currentApplicant.department);
     setApplicantIndex((prev) => pickRandomIndex(APPLICANTS.length, prev));
   }
 
   if (phase === 'intro') {
     return (
       <div className="flex flex-col items-center justify-center gap-6 lg:gap-8 flex-1 px-6 text-center">
-        <p className="text-lg lg:text-2xl font-semibold">Organiza a los postulantes lo más rápido que puedas</p>
+        <p className="text-lg lg:text-2xl font-semibold">
+          Presiona el departamento al que pertenece cada postulante lo más rápido que puedas
+        </p>
         <Button onClick={handleStart}>Comenzar</Button>
       </div>
     );
@@ -55,16 +57,17 @@ export function RenataGame({ onFinish }: RenataGameProps) {
         isPulsing={engine.isPulsing}
       />
 
-      <div className="relative flex-1 grid grid-cols-4 grid-rows-1 gap-3 lg:gap-6">
-        <DropZone department="Sistemas" onDropApplicant={handleDrop} />
-        <DropZone department="Marketing" onDropApplicant={handleDrop} />
-        <DropZone department="Contabilidad" onDropApplicant={handleDrop} />
-        <DropZone department="Tienda" onDropApplicant={handleDrop} />
+      <div className="flex-1 flex items-center justify-between gap-3 lg:gap-8">
+        <div className="flex flex-col gap-3 lg:gap-6 h-full max-h-64 lg:max-h-96 w-24 lg:w-40 shrink-0">
+          <DepartmentButton department="Sistemas" className="flex-1" onSelect={handleSelect} />
+          <DepartmentButton department="Marketing" className="flex-1" onSelect={handleSelect} />
+        </div>
 
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="pointer-events-auto">
-            <DraggableApplicant key={currentApplicant.id} applicant={currentApplicant} />
-          </div>
+        <ApplicantCard key={currentApplicant.id} applicant={currentApplicant} />
+
+        <div className="flex flex-col gap-3 lg:gap-6 h-full max-h-64 lg:max-h-96 w-24 lg:w-40 shrink-0">
+          <DepartmentButton department="Contabilidad" className="flex-1" onSelect={handleSelect} />
+          <DepartmentButton department="Tienda" className="flex-1" onSelect={handleSelect} />
         </div>
       </div>
     </div>

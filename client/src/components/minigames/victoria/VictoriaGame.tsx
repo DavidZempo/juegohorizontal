@@ -7,8 +7,8 @@ import { useGameEngine } from '@/hooks/useGameEngine';
 import { GAME_DURATION_SECONDS } from '@/lib/constants';
 import { pickRandomIndex } from '@/lib/random';
 import { BoxItem } from '@/types/game.types';
-import { DraggableBox } from './DraggableBox';
-import { LockZone } from './LockZone';
+import { LockButton, LockZoneKind } from './LockButton';
+import { TicketCard } from './TicketCard';
 
 const BOXES = boxes as BoxItem[];
 
@@ -28,7 +28,10 @@ export function VictoriaGame({ onFinish }: VictoriaGameProps) {
     engine.start();
   }
 
-  function handleDrop(isCorrect: boolean) {
+  function handleSelect(kind: LockZoneKind) {
+    // Un monto ilegible/en blanco no tiene zona correcta: siempre cuenta como incorrecto.
+    const shouldUnlock = currentBox.amount !== null && currentBox.amount > 5000;
+    const isCorrect = currentBox.amount === null ? false : kind === 'unlock' ? shouldUnlock : !shouldUnlock;
     engine.registerAnswer(isCorrect);
     setBoxIndex((prev) => pickRandomIndex(BOXES.length, prev));
   }
@@ -56,13 +59,13 @@ export function VictoriaGame({ onFinish }: VictoriaGameProps) {
       />
 
       <div className="flex-1 flex flex-row items-stretch justify-between gap-4 lg:gap-6">
-        <LockZone kind="unlock" className="w-32 lg:w-48" onDropBox={handleDrop} />
+        <LockButton kind="unlock" className="w-32 lg:w-48" onSelect={handleSelect} />
 
         <div className="flex-1 flex items-center justify-center">
-          <DraggableBox key={currentBox.id} box={currentBox} />
+          <TicketCard key={currentBox.id} ticket={currentBox} />
         </div>
 
-        <LockZone kind="lock" className="w-32 lg:w-48" onDropBox={handleDrop} />
+        <LockButton kind="lock" className="w-32 lg:w-48" onSelect={handleSelect} />
       </div>
     </div>
   );

@@ -10,7 +10,7 @@ interface ChatBubbleProps {
 const BRISA_ASSETS_BASE = '/assets/brisa/';
 
 /** claims.json guarda solo el nombre de archivo (p. ej. "img002.jpeg"); aquí se arma la ruta pública real. */
-function resolveClaimImageSrc(image: string): string {
+export function resolveClaimImageSrc(image: string): string {
   return image.startsWith('/') || image.startsWith('http') ? image : `${BRISA_ASSETS_BASE}${image}`;
 }
 
